@@ -1,0 +1,21 @@
+{{AUTHOR_NAME}} — Personal Newsletter
+Waitlist Confirmed · Issue 00
+
+Hi there,
+
+Your spot on the waitlist is saved. Thank you for taking a quiet moment to sign up before the first issue goes out.
+
+This newsletter is a personal notebook on how we think, choose, build and live — collecting honest, practical reflections across money, human behavior, psychology, design, technology, business, personal development and faith.
+
+There won't be filler emails in between. The next note you see from me will be the first real issue, once it feels worth your time to read.
+
+"Notes from paying attention, asking better questions and writing clearly enough to see what actually holds up in everyday life."
+
+Warmly,
+{{AUTHOR_NAME}}
+
+Visit the newsletter page: {{SITE_URL}}
+
+---
+You're receiving this because you joined the waitlist for {{AUTHOR_NAME}}.
+Unsubscribe: {{UNSUBSCRIBE_URL}}
