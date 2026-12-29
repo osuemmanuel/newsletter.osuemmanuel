@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Emmanuel.O Newsletter — Warm Minimal Editorial + Architectural System
+   Inspired by the blend of build.thedezignking.com (warm minimal surfaces,
+   floating pill nav, pastel micro-accents, crisp artifact cards) and
+   visoritylive.com (bold tight display typography, hairline rules, numbered
+   chapters, monumental closing finale).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Warm minimal light canvas */
+  --color-bg: #FAF9F7;
+  --color-bg-band: #F3F2EE;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #FAFAF9;
+  --color-surface-hover: #F5F4F0;
+  --color-frame: #EFEEEA;
+  --color-fill-soft: #F1F0EC;
+  --color-fill-soft-hover: #E7E6E0;
+
+  /* Ink & borders */
+  --color-text: #141413;
+  --color-text-secondary: #575652;
+  --color-text-faint: #6B6A64;
+  --color-border: rgba(20, 20, 19, 0.11);
+  --color-border-strong: rgba(20, 20, 19, 0.22);
+  --color-focus: #141413;
+  --color-focus-glow: rgba(20, 20, 19, 0.08);
+
+  /* Primary solid ink CTA */
+  --color-primary: #141413;
+  --color-primary-hover: #2C2B28;
+  --color-primary-contrast: #FAF9F7;
+
+  /* Tasteful pastel micro-accents */
+  --accent-peach: #F5C7A9;
+  --accent-lavender: #D2C7F6;
+  --accent-mint: #BDE3CE;
+  --accent-butter: #F6DF9A;
+  --accent-periwinkle: #BDD0F7;
+  --accent-cobalt: #2563EB;
+
+  /* Monumental Finale Band */
+  --finale-bg: #141413;
+  --finale-surface: #1D1C19;
+  --finale-text: #FAF9F7;
+  --finale-muted: #B3B1AA;
+  --finale-border: rgba(250, 249, 247, 0.14);
+  --finale-accent: #F5C7A9;
+
+  /* Status tokens (WCAG AA checked) */
+  --color-success-bg: #ECFDF5;
+  --color-success-border: #A7F3D0;
+  --color-success-text: #14533C;
+  --color-neutral-bg: #F3F2EE;
+  --color-neutral-border: #D6D4CC;
+  --color-neutral-text: #2E2D2A;
+  --color-error-bg: #FDF2F0;
+  --color-error-border: #F2C2BA;
+  --color-error-text: #9E2A20;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-expand: 360ms;
+
+  /* Layout */
+  --container-max: 68rem;
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  --section-space: clamp(4rem, 8vw, 6.25rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  --shadow-nav: 0 0 0 1px var(--color-border), 0 10px 28px -12px rgba(20, 20, 19, 0.16);
+  --shadow-tile: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(20, 20, 19, 0.06), 0 12px 28px -12px rgba(20, 20, 19, 0.14);
+  --shadow-artifact: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 36px -16px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #111110;
+  --color-bg-band: #161513;
+  --color-surface: #191816;
+  --color-surface-soft: #1D1C19;
+  --color-surface-hover: #252420;
+  --color-frame: #24231F;
+  --color-fill-soft: #262522;
+  --color-fill-soft-hover: #302F2B;
+
+  --color-text: #F5F4F0;
+  --color-text-secondary: #A6A49D;
+  --color-text-faint: #8F8D85;
+  --color-border: rgba(245, 244, 240, 0.12);
+  --color-border-strong: rgba(245, 244, 240, 0.24);
+  --color-focus: #F5F4F0;
+  --color-focus-glow: rgba(245, 244, 240, 0.12);
+
+  --color-primary: #F5F4F0;
+  --color-primary-hover: #FFFFFF;
+  --color-primary-contrast: #111110;
+
+  --finale-bg: #0A0A09;
+  --finale-surface: #151412;
+  --finale-text: #F5F4F0;
+  --finale-muted: #A6A49D;
+  --finale-border: rgba(245, 244, 240, 0.14);
+  --finale-accent: #F5C7A9;
+
+  --color-success-bg: #0F261C;
+  --color-success-border: #1D573E;
+  --color-success-text: #86EFAC;
+  --color-neutral-bg: #22211D;
+  --color-neutral-border: #3A3832;
+  --color-neutral-text: #E2E0D8;
+  --color-error-bg: #2C1614;
+  --color-error-border: #693029;
+  --color-error-text: #F8B4AC;
+
+  --shadow-nav: 0 0 0 1px var(--color-border), 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+  --shadow-tile: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-artifact: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+}

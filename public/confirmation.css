@@ -1,0 +1,35 @@
+:root { font-family:Inter,Arial,sans-serif; }
+* { box-sizing:border-box; }
+body.joined-page {
+  margin:0; min-height:100vh; color:#17213a;
+  background:radial-gradient(ellipse at 50% 75%,#6578ed20,transparent 48%),#FAF9F7;
+}
+.joined-main { position:relative; isolation:isolate; overflow:hidden; min-height:100vh; padding:35px 20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; }
+.joined-waves { position:absolute; z-index:-1; bottom:0; left:0; width:100%; height:clamp(140px,30vh,360px); }
+.joined-waves svg { width:100%; height:100%; }
+.joined-card { width:min(100%,510px); overflow:hidden; border-radius:25px; background:#fff; box-shadow:0 24px 65px #77325035,0 3px 12px #3a285223; }
+.joined-art { position:relative; isolation:isolate; overflow:hidden; height:245px; background:linear-gradient(135deg,#202124,#303340 62%,#414968); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.joined-decoration { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+.joined-kicker { color:#dce8ff; font:500 10px/1.4 'IBM Plex Mono',Consolas,monospace; letter-spacing:.12em; margin:0 0 4px; }
+.joined-illustration { width:190px; height:155px; object-fit:contain; filter:drop-shadow(0 8px 8px #0c163b55); animation:mail-arrive .65s ease-out both; }
+.joined-content { position:relative; padding:30px 28px 34px; text-align:center; }
+.joined-wave-edge { position:absolute; top:-20px; left:0; right:0; height:24px; background:#fff; clip-path:ellipse(65% 65% at 50% 100%); }
+.joined-content h1 { margin:0 0 12px; font-size:clamp(32px,6vw,47px); font-weight:600; line-height:1.08; letter-spacing:-.06em; }
+.joined-content p { margin:0 auto; max-width:370px; font-size:16px; line-height:1.55; color:#536077; }
+.joined-content .joined-email { margin:12px auto 0; font-size:14px; font-weight:600; color:#283c8a; overflow-wrap:anywhere; }
+.joined-back { display:inline-flex; align-items:center; gap:10px; margin-top:22px; border-radius:12px; background:#283d91; color:#fff; padding:13px 18px; text-decoration:none; font-size:14px; font-weight:600; }
+.joined-back:hover { background:#1d2e75; }
+.joined-brand { display:flex; align-items:center; gap:4px; color:#565963; font-weight:600; font-size:14px; text-decoration:none; letter-spacing:-.04em; }
+.joined-brand img { width:49px; height:31px; object-fit:contain; }
+.joined-back:focus-visible, .joined-brand:focus-visible { outline:3px solid #273e9e; outline-offset:4px; }
+@keyframes mail-arrive { from { opacity:0; transform:translateY(12px) rotate(-5deg) scale(.92); } to { opacity:1; transform:translateY(0) rotate(0) scale(1); } }
+@media(max-width:480px) { .joined-art { height:205px; } .joined-content { padding:23px 20px 28px; } .joined-main { padding:24px 16px; } }
+@media(prefers-reduced-motion:reduce) { .joined-illustration { animation:none; } }
+.joined-waves { display:none; }
+[data-theme="dark"] body.joined-page {
+  background:radial-gradient(ellipse at 50% 75%,#485ac82e,transparent 48%),#111110;
+}
+[data-theme="dark"] .joined-card { background:#202124; color:#f2f3f8; }
+[data-theme="dark"] .joined-content p, [data-theme="dark"] .joined-brand { color:#b7bac9; }
+[data-theme="dark"] .joined-content .joined-email { color:#a5b0ff; }
+[data-theme="dark"] .joined-wave-edge { background:#202124; }

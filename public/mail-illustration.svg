@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" fill="none">
+  <defs>
+    <linearGradient id="back" x1="22" y1="55" x2="181" y2="151" gradientUnits="userSpaceOnUse"><stop stop-color="#9FB9FF"/><stop offset=".5" stop-color="#558FF4"/><stop offset="1" stop-color="#383CB2"/></linearGradient>
+    <linearGradient id="paper" x1="67" y1="26" x2="146" y2="133" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF"/><stop offset="1" stop-color="#DCE9FF"/></linearGradient>
+    <linearGradient id="left" x1="25" y1="75" x2="119" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#B4C7FF"/><stop offset="1" stop-color="#5497F0"/></linearGradient>
+    <linearGradient id="right" x1="192" y1="72" x2="107" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#A0ABFF"/><stop offset="1" stop-color="#5359D7"/></linearGradient>
+    <linearGradient id="front" x1="31" y1="143" x2="188" y2="163" gradientUnits="userSpaceOnUse"><stop stop-color="#B7C7FF"/><stop offset=".5" stop-color="#829BFF"/><stop offset="1" stop-color="#5365DF"/></linearGradient>
+    <filter id="shadow" x="0" y="0" width="220" height="180" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <ellipse cx="110" cy="164" rx="79" ry="7" fill="#243D99" opacity=".25" filter="url(#shadow)"/>
+  <path d="M25 72 103 19q7-5 14 0l78 53v74q0 13-13 13H38q-13 0-13-13Z" fill="url(#back)"/>
+  <path d="M51 43q0-10 10-10h98q10 0 10 10v88H51Z" fill="url(#paper)" stroke="#C3D6FF" stroke-width="1.5"/>
+  <path d="M68 54h35" stroke="#8299D7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M68 68h81M68 78h70M68 88h77" stroke="#BDCCED" stroke-width="3" stroke-linecap="round"/>
+  <path d="M25 72 110 123 25 147Z" fill="url(#left)"/>
+  <path d="m195 72-85 51 85 24Z" fill="url(#right)"/>
+  <path d="m25 146 76-43q9-5 18 0l76 43q-1 13-14 13H39q-13 0-14-13Z" fill="url(#front)"/>
+  <path d="m28 145 73-42q9-5 18 0l73 42" stroke="#FFF" stroke-opacity=".32" stroke-width="1.5"/>
+  <path d="m17 43 2.5 7.5L27 53l-7.5 2.5L17 63l-2.5-7.5L7 53l7.5-2.5ZM197 25l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#B2C2FF"/>
+</svg>

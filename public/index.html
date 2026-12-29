@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emmanuel.O — Personal Newsletter</title>
+  <meta name="description" content="Personal notes on money, human behavior, design, technology, business and faith. Join the waitlist for the first issue.">
+  <meta name="theme-color" content="#FAF9F7">
+  <link rel="icon" type="image/svg+xml" href="./brand-mark.svg">
+
+  <!-- Bricolage Grotesque + Instrument Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Prevent theme flash: apply saved preference or system default before first paint -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('newsletter-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111110' : '#FAF9F7');
+      } catch (e) {
+        /* localStorage may be restricted */
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./editorial.css?v=editorial4">
+  <link rel="stylesheet" href="./confirmation.css?v=neutral6">
+  <link rel="stylesheet" href="./hero-refresh.css?v=7">
+  <link rel="stylesheet" href="./motion.css?v=2">
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Centered Floating Pill Navbar (ref: build.thedezignking.com) -->
+  <header class="site-header" role="banner">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#top" class="wordmark-link" id="header-wordmark" aria-label="Emmanuel.O — back to top">
+        <img class="nav-brand-logo" src="./brand-mark.svg" alt="">
+        <span class="wordmark" data-author-name>Emmanuel.O</span>
+      </a>
+
+      <div class="nav-links">
+        
+        
+        <a href="#about" class="nav-link">About</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-compact" id="header-join-btn">
+          Join waitlist
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Editorial opening -->
+    <section class="editorial-hero" aria-labelledby="hero-headline">
+      <div class="editorial-sky">
+        <div class="editorial-intro">
+          <div class="editorial-eyebrow"><span class="editorial-dot"></span> NEWSLETTER <span class="editorial-divider"></span> ISSUE 00</div>
+          <h1 id="hero-headline">Thoughts <em>Unfiltered.</em></h1>
+          <p class="editorial-description" id="hero-copy">Money, people, faith, work, academics, art, design, technology, and everything in between. Newsletter by Emmanuel Osu.</p>
+          <form class="hero-form editorial-form" id="hero-waitlist-form" data-waitlist-form data-source="hero" novalidate>
+            <label class="editorial-label" for="hero-email">Your email address</label>
+            <div class="editorial-input-row">
+              <input type="email" id="hero-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required aria-describedby="hero-privacy-note hero-form-status">
+              <div class="hp-field" aria-hidden="true"><label for="hero-website">Website</label><input type="text" id="hero-website" name="website" tabindex="-1" autocomplete="off"></div>
+              <button class="btn btn-primary editorial-submit" type="submit" data-submit-btn>Join waitlist <span aria-hidden="true">&rarr;</span></button>
+            </div>
+            <p class="editorial-privacy" id="hero-privacy-note">Free to join. Unsubscribe anytime.</p>
+            <p class="demo-notice" data-demo-notice hidden>Local preview storage is active.</p>
+            <div class="form-status" id="hero-form-status" data-form-status role="status" aria-live="polite" aria-atomic="true"></div>
+          </form>
+        </div>
+      </div>
+      <div class="editorial-art" aria-label="Illustration of newsletter messages">
+        <div class="notification-stack" aria-hidden="true">
+          <article class="notification-card notification-card--back"><span class="notification-avatar">E</span><div><small>EMMANUEL.O · EARLIER</small><strong>Faith, work, and the space between</strong><p>A note on the things we carry into an ordinary day.</p></div></article>
+          <article class="notification-card notification-card--middle"><span class="notification-avatar notification-avatar--blue">E</span><div><small>EMMANUEL.O · A MOMENT AGO</small><strong>When a tool changes the way we think</strong><p>A thought on technology and attention.</p></div></article>
+          <article class="notification-card notification-card--front"><span class="notification-avatar notification-avatar--warm">E</span><div><small>EMMANUEL.O · JUST NOW</small><strong>What does “enough” look like?</strong><p>A small question about money and the stories around it.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <!-- Editorial Meta Strip (ref: Visority proof band — zero invented metrics) -->
+    <section class="meta-strip" aria-label="Newsletter summary">
+      <div class="container meta-strip-grid">
+        <div class="meta-intro">
+          <span class="mono-meta">THE NOTEBOOK</span>
+          <p>A few things<br>on my mind.</p>
+        </div>
+        <div class="meta-cell">
+          <strong>08</strong>
+          <span class="mono-meta">AND MUCH MORE</span>
+        </div>
+        <div class="meta-cell">
+          <strong>NOTES</strong>
+          <span class="mono-meta">WHEN READY</span>
+        </div>
+        <div class="meta-cell">
+          <strong>FREE</strong>
+          <span class="mono-meta">TO JOIN &amp; READ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- [01] Tactile Artifact Cards (ref: build.thedezignking.com) -->
+    <section class="section" aria-labelledby="inside-heading">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="micro-label">
+            <span class="label-dot" style="background: var(--accent-peach);" aria-hidden="true"></span>
+            [01] Inside the newsletter
+          </span>
+          <h2 class="section-title" id="inside-heading">Reflective notes, shaped for everyday life.</h2>
+        </div>
+
+        <ul class="artifact-grid">
+          <!-- Card 1: Mini reader browser -->
+          <li class="artifact-card">
+            <div class="artifact-copy">
+              <h3>Clear, readable essays.</h3>
+              <p>Short enough to finish in one sitting. Calm enough to stay with you.</p>
+            </div>
+            <div class="artifact-stage" aria-hidden="true">
+              <div class="artifact-window">
+                <div class="artifact-bar">
+                  <span class="artifact-dots"></span>
+                  <span class="artifact-url">issue-00.note</span>
+                </div>
+                <div class="mini-doc">
+                  <span class="mini-kicker">Design &amp; Behavior</span>
+                  <p class="mini-doc-title">Leaving margin in full calendars.</p>
+                  <p class="mini-doc-body">What makes a page calm to read is the space left empty.</p>
+                  <div class="mini-pill-row">
+                    <span class="mini-pill mini-pill--dark">Field note</span>
+                    <span class="mini-pill">2 min read</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Card 2: Mini reflective prompt / overlapping themes -->
+          <li class="artifact-card">
+            <div class="artifact-copy">
+              <h3>Ideas that cross lines.</h3>
+              <p>Money meets psychology. Design meets focus. Faith meets daily work.</p>
+            </div>
+            <div class="artifact-stage" aria-hidden="true">
+              <div class="artifact-window mini-stack">
+                <div class="mini-row">
+                  <span class="mini-swatch" style="background: var(--accent-peach);"></span>
+                  <span class="mini-row-title">Finance</span>
+                  <span class="mini-row-sub">Behavior</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-swatch" style="background: var(--accent-lavender);"></span>
+                  <span class="mini-row-title">Psychology</span>
+                  <span class="mini-row-sub">Faith</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-swatch" style="background: var(--accent-mint);"></span>
+                  <span class="mini-row-title">Design</span>
+                  <span class="mini-row-sub">Technology</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-swatch" style="background: var(--accent-butter);"></span>
+                  <span class="mini-row-title">Business</span>
+                  <span class="mini-row-sub">Growth</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Card 3: Clean inbox phone mock -->
+          <li class="artifact-card">
+            <div class="artifact-copy">
+              <h3>Quiet inbox delivery.</h3>
+              <p>No noise, no filler sequences — just the issue when it’s ready.</p>
+            </div>
+            <div class="artifact-stage artifact-stage--phone" aria-hidden="true">
+              <div class="artifact-phone">
+                <span class="phone-notch"></span>
+                <p class="phone-meta">INBOX · JUST NOW</p>
+                <p class="phone-sender">Emmanuel.O</p>
+                <p class="phone-subject">Issue 00 — Preview draft</p>
+                <div class="phone-rule"></div>
+                <div class="phone-kv"><span>Cost</span><strong>Free</strong></div>
+                <div class="phone-kv"><span>Unsubscribe</span><strong>1 click</strong></div>
+                <div class="phone-kv"><span>Spam</span><strong>Never</strong></div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- [02] Explore Themes — Interactive Numbered Chapter + Poster Art (blend: Visority + TDK) -->
+    <section class="section section-ruled" id="about" aria-labelledby="author-heading">
+      <div class="container">
+        <div class="author-panel">
+          <div class="author-aside">
+            <span class="micro-label">
+              <span class="label-square" style="background: var(--accent-butter);" aria-hidden="true"></span>
+              [02] About the writer
+            </span>
+            <div class="author-identity">
+              
+              <div>
+                <h2 class="author-name" id="author-heading">About the writer</h2>
+                <span class="mono-meta" data-author-name>Emmanuel.O</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="author-text">
+            <div class="author-bio" id="author-bio"></div>
+            <p class="author-meta mono-meta" id="author-meta"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-split">
+        <div class="faq-intro">
+          <span class="micro-label">
+            <span class="label-dot" style="background: var(--accent-periwinkle);" aria-hidden="true"></span>
+            [03] FAQ
+          </span>
+          <h2 class="section-title" id="faq-heading">Good<br>questions.</h2>
+          <p class="faq-lead">Everything you need to know before saving your spot on the waitlist.</p>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- Monumental Closing Finale Band (ref: Visority finale + TDK register-stage) -->
+    <section class="finale" id="join" aria-labelledby="closing-heading">
+      <div class="finale-orbits" aria-hidden="true">
+        <span class="orbit-ring orbit-ring--a"></span>
+        <span class="orbit-ring orbit-ring--b"></span>
+      </div>
+
+      <div class="container finale-inner">
+        <span class="finale-kicker mono-meta">JOIN THE WAITLIST</span>
+        <h2 class="finale-title" id="closing-heading">
+          Join the waitlist for the <em>first issue.</em>
+        </h2>
+        <p class="finale-copy" id="closing-copy">
+          Short, reflective notes on how we think, choose, build and live — sent only when something is worth reading.
+        </p>
+
+        <form class="finale-form" id="closing-waitlist-form" data-waitlist-form data-source="closing" novalidate>
+          <label class="sr-only" for="closing-email">Email address</label>
+          <div class="pill-form-shell pill-form-shell--dark">
+            <input
+              type="email"
+              id="closing-email"
+              name="email"
+              class="pill-email-input pill-email-input--dark"
+              placeholder="you@example.com"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="closing-privacy-note closing-form-status"
+            >
+            <!-- Honeypot spam trap -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="closing-website">Website</label>
+              <input type="text" id="closing-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-finale pill-submit-btn" data-submit-btn>
+              Join waitlist
+            </button>
+          </div>
+          <p class="finale-privacy" id="closing-privacy-note">
+            Your email is kept private and only used to send this newsletter.
+          </p>
+          <p class="demo-notice demo-notice--dark" data-demo-notice hidden>
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span>Local demo storage active — not yet connected to a live email provider.</span>
+          </p>
+          <div
+            class="form-status form-status--dark"
+            id="closing-form-status"
+            data-form-status
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+        </form>
+      </div>
+
+      <div class="finale-watermark" aria-hidden="true" data-author-name>Emmanuel.O</div>
+    </section>
+  </main>
+
+  <!-- Minimal Ink Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-envelope">
+      <svg class="footer-envelope-lines" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 L500 145 L998 3 M2 258 L370 91 M998 258 L630 91"/></svg>
+      <div class="envelope-content">
+        <a href="#top" class="envelope-brand" aria-label="Emmanuel.O — back to top">
+          <img src="./brand-mark.svg" alt="">
+          <span data-author-name>Emmanuel.O</span>
+          <i aria-hidden="true"></i>
+        </a>
+        <div class="envelope-contact">
+          <span class="envelope-caption">CORRESPONDENCE</span>
+          <a href="#" class="footer-link" id="footer-contact-link" hidden>Write me an email</a>
+          <a href="#" class="footer-link" id="footer-whatsapp-link" hidden>WhatsApp</a>
+          <a href="./privacy.html" class="footer-link">Privacy</a>
+        </div>
+        <span class="envelope-caption">NEWSLETTER</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js?v=topics7"></script>
+  <script src="./app.js?v=headline6"></script>
+  <script src="./motion.js?v=2"></script>
+</body>
+</html>

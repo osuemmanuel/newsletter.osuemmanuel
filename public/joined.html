@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>You're on the list — Emmanuel.O</title>
+  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./confirmation.css?v=neutral6">
+  <script>
+    try {
+      const saved = localStorage.getItem('newsletter-theme');
+      document.documentElement.dataset.theme = saved ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (_) {}
+  </script>
+</head>
+<body class="joined-page">
+  <main class="joined-main">
+    <div class="joined-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path d="M0 70C240 10 360 340 660 200S1110 70 1440 160V400H0Z" fill="#fa806e"/>
+        <path d="M0 180C250 40 450 440 760 270S1160 110 1440 240V400H0Z" fill="#ef5678"/>
+        <path d="M0 260C270 160 500 420 820 320S1210 180 1440 260V400H0Z" fill="#de476c"/>
+      </svg>
+    </div>
+    <section class="joined-card" aria-labelledby="joined-heading">
+      <div class="joined-art">
+        <svg class="joined-decoration" viewBox="0 0 520 245" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="38" cy="40" r="62" fill="#839bff" opacity=".16"/>
+          <circle cx="470" cy="195" r="82" fill="#6e82ff" opacity=".2"/>
+          <path d="M-30 181C90 121 151 230 265 175S424 113 560 165" fill="none" stroke="#83c9ff" stroke-width="3" opacity=".35"/>
+          <path d="m57 102 5 10 11 4-11 4-5 11-4-11-11-4 11-4Zm394-52 3 8 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#ffd28b"/>
+          <path d="m97 55 7 7-7 7-7-7Zm318 78 6 6-6 6-6-6Z" fill="#ffab98"/>
+          <circle cx="74" cy="173" r="4" fill="#75e2ed"/><circle cx="392" cy="62" r="4" fill="#75e2ed"/>
+        </svg>
+        <p class="joined-kicker">NEWSLETTER / CONFIRMED</p>
+        <img class="joined-illustration" src="./mail-illustration.svg?v=neutral7" alt="">
+      </div>
+      <div class="joined-content">
+        <div class="joined-wave-edge" aria-hidden="true"></div>
+        <h1 id="joined-heading">You're on the list.</h1>
+        <p id="joined-copy">Thanks for joining. Your spot is saved, and I’m glad you’re here.</p>
+        <p class="joined-email" id="joined-email" hidden></p>
+        <a class="joined-back" href="./">Back to the newsletter <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+    <a class="joined-brand" href="./" aria-label="Emmanuel.O newsletter home"><img src="./brand-mark.svg" alt=""> Emmanuel.O</a>
+  </main>
+  <script>
+    try {
+      const email = sessionStorage.getItem('newsletter-joined-email');
+      sessionStorage.removeItem('newsletter-joined-email');
+      if (email) {
+        const label = document.getElementById('joined-email');
+        label.textContent = email;
+        label.hidden = false;
+      }
+    } catch (_) {}
+    if (new URLSearchParams(location.search).has('already')) {
+      document.getElementById('joined-heading').textContent = "You're already on the list.";
+      document.getElementById('joined-copy').textContent = 'Your spot is saved. Thanks for being here.';
+    }
+  </script>
+</body>
+</html>

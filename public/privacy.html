@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Notice — Emmanuel.O</title>
+  <meta name="description" content="How your email address is handled when joining the newsletter waitlist.">
+  <meta name="theme-color" content="#FAF9F7">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F7' font-family='Arial,sans-serif' font-size='30' font-weight='800'%3EE%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('newsletter-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111110' : '#FAF9F7');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="./index.html" class="wordmark-link" aria-label="Emmanuel.O — home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="wordmark" data-author-name>Emmanuel.O</span>
+      </a>
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="./index.html#hero-email" class="btn btn-primary btn-compact">Back to waitlist</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="policy-page">
+    <header class="policy-header">
+      <a href="./index.html" class="back-link">&larr; Back to newsletter</a>
+      <h1>Privacy Notice</h1>
+      <p>
+        This notice explains what information is collected when you join the
+        <span data-author-name>Emmanuel.O</span> newsletter waitlist and how it is used.
+      </p>
+    </header>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li>Your email address, normalized to lowercase so repeat submissions do not create duplicates.</li>
+      <li>The timestamp of your signup, subscription status and a record of consent.</li>
+      <li>Optional aggregate event counts (page views, signup attempts and completed signups). Email addresses are never sent to analytics.</li>
+    </ul>
+
+    <h2>How it is used</h2>
+    <p>
+      Your email address is used solely to deliver the first issue and future newsletter emails you asked to receive. It is never sold, rented or exposed publicly.
+    </p>
+
+    <h2>Theme preference</h2>
+    <p>
+      If you switch between light and dark mode, your choice is saved locally in your browser’s <code>localStorage</code> so the page remembers it on your next visit.
+    </p>
+
+    <h2>Unsubscribing &amp; removal</h2>
+    <p>
+      Every launch email will include a one-click unsubscribe link so you can opt out anytime.
+      <span id="privacy-contact-note"></span>
+    </p>
+
+    <p>
+      <em>Note:</em> Before public launch, review and update this notice with your final contact address and chosen email service provider details.
+    </p>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <a href="./index.html" class="footer-brand-link" aria-label="Emmanuel.O — home">
+        <span class="brand-mark brand-mark--light" aria-hidden="true">E</span>
+        <span class="footer-wordmark" data-author-name>Emmanuel.O</span>
+      </a>
+      <p class="footer-tagline">Thoughts on how we think, build and live.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="./index.html" class="footer-link">Home</a>
+        <a href="#" class="footer-link" id="footer-contact-link" hidden>Contact</a>
+      </nav>
+      <span class="footer-copy mono-meta">PERSONAL NEWSLETTER</span>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.NEWSLETTER_CONFIG;
+      if (cfg && cfg.author && cfg.author.name) {
+        document.title = 'Privacy Notice — ' + cfg.author.name;
+        document.querySelectorAll('[data-author-name]').forEach(function (el) {
+          el.textContent = cfg.author.name;
+        });
+      }
+      if (cfg && cfg.author && cfg.author.contactEmail) {
+        var link = document.getElementById('footer-contact-link');
+        if (link) {
+          link.href = 'mailto:' + cfg.author.contactEmail;
+          link.hidden = false;
+        }
+        var note = document.getElementById('privacy-contact-note');
+        if (note) {
+          note.textContent = 'To request removal before launch, write to ' + cfg.author.contactEmail + '.';
+        }
+      }
+
+      var toggle = document.getElementById('theme-toggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111110' : '#FAF9F7');
+        if (toggle) {
+          var isDark = theme === 'dark';
+          toggle.setAttribute('aria-pressed', String(isDark));
+          toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+      }
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('newsletter-theme', next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
