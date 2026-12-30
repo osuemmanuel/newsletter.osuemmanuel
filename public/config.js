@@ -29,7 +29,7 @@ window.NEWSLETTER_CONFIG = {
   hero: {
     eyebrow: "Notes from Emmanuel.O",
     headline: "Thoughts Unfiltered.",
-    copy: "Money, people, faith, work, academics, art, design, technology, and everything in between. Newsletter by Emmanuel Osu.",
+    copy: "My random thoughts, written down and shared with you. A newsletter by Emmanuel Osu.",
     emailLabel: 'Email address',
     emailPlaceholder: 'you@example.com',
     buttonLabel: 'Join waitlist',
@@ -158,3 +158,4 @@ window.NEWSLETTER_CONFIG = {
     respectDoNotTrack: true
   }
 };
+
