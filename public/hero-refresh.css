@@ -134,18 +134,21 @@
   .inbox-sender { width:28px; height:28px; }
 }
 
-/* Gmail notification previews */
-.editorial-art .gmail-stack { height:270px; }
-.editorial-art .gmail-notice { display:flex; align-items:flex-start; gap:11px; padding:12px 14px; min-height:104px; border-radius:14px; }
-.editorial-art .gmail-stack .notification-card--middle { top:77px; }
-.editorial-art .gmail-stack .notification-card--back { top:154px; }
-.gmail-mark { width:30px; height:30px; padding:4px; background:#fff; border-radius:50%; flex:none; }
-.gmail-content { min-width:0; flex:1; text-align:left; }
-.gmail-meta { display:flex; justify-content:space-between; align-items:center; color:var(--color-text-secondary); font-size:10px; line-height:1.2; margin-bottom:3px; }
-.gmail-content strong { display:block; font-size:14px !important; line-height:1.3; }
-.gmail-content b { display:block; font-size:13px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.gmail-content p { font-size:11px !important; margin:2px 0 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* Personal letter previews */
+.editorial-art .letter-stack { height:220px; }
+.editorial-art .letter-card { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; min-height:78px; border-radius:12px; }
+.letter-avatar { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--color-surface-soft); color:var(--color-text); font-size:11px; font-weight:650; flex:none; border:1px solid var(--color-border-strong); }
+.letter-body { flex:1; min-width:0; text-align:left; }
+.letter-sender { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.letter-sender strong { font-size:12px !important; line-height:1.3; }
+.letter-sender time { font-size:10px; color:var(--color-text-secondary); }
+.letter-body b { display:block; font-size:14px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.letter-body p { margin:2px 0 0; font-size:11px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.editorial-art .letter-stack .notification-card--middle { top:62px; }
+.editorial-art .letter-stack .notification-card--back { top:124px; }
+.finale .finale-title { font-size:clamp(1.65rem,3.4vw,2.65rem); max-width:26ch; line-height:1.12; letter-spacing:-.035em; margin:0 auto 1.1rem; }
 @media(max-width:420px) {
-  .editorial-art .gmail-notice { gap:8px; padding:10px; }
-  .gmail-mark { width:26px; height:26px; }
+  .editorial-art .letter-card { gap:8px; padding:10px; }
+  .letter-avatar { width:27px; height:27px; }
 }
