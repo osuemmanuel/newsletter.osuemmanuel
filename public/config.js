@@ -32,7 +32,7 @@ window.NEWSLETTER_CONFIG = {
     copy: "My random thoughts, written down and shared with you. A newsletter by Emmanuel Osu.",
     emailLabel: 'Email address',
     emailPlaceholder: 'you@example.com',
-    buttonLabel: 'Join waitlist',
+    buttonLabel: 'Subscribe',
     privacyNote: "Free to join. Unsubscribe anytime.",
   },
 
@@ -133,24 +133,24 @@ window.NEWSLETTER_CONFIG = {
     items: [
       {
         question: 'How much does it cost?',
-        answer: 'It’s free. Joining the waitlist doesn’t ask for payment details, and the newsletter launches as a free read.'
+        answer: 'It is free to subscribe to the newsletter on Substack.'
       },
       {
         question: 'When will the first issue arrive?',
-        answer: 'There isn’t a fixed launch date yet. Joining the waitlist simply saves your spot so you receive the very first issue once it’s ready — no filler emails in between.'
+        answer: 'New letters arrive in your inbox when I publish on Substack.'
       },
       {
         question: 'Can I unsubscribe later?',
-        answer: 'Yes, anytime. Every issue will include a clear one-click unsubscribe link at the bottom so you stay in full control of your inbox.'
+        answer: 'Yes, anytime. Use the unsubscribe link at the bottom of any email.'
       }
     ]
   },
 
   closing: {
-    heading: 'Join the waitlist, so you’ll be the first to receive my letter.',
+    heading: 'Subscribe to receive my letter.',
     copy: "",
-    buttonLabel: 'Join waitlist',
-    privacyNote: "Free to join. Unsubscribe anytime.",
+    buttonLabel: 'Subscribe',
+    privacyNote: "Free to join. Unsubscribe anytime."
   },
 
   analytics: {
@@ -158,6 +158,8 @@ window.NEWSLETTER_CONFIG = {
     respectDoNotTrack: true
   }
 };
+
+
 
 
 

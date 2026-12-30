@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emmanuel.O — Personal Newsletter</title>
-  <meta name="description" content="Personal notes on money, human behavior, design, technology, business and faith. Join the waitlist for the first issue.">
+  <meta name="description" content="Personal notes on money, human behavior, design, technology, business and faith. Subscribe to the newsletter on Substack.">
   <meta name="theme-color" content="#FAF9F7">
   <link rel="icon" type="image/svg+xml" href="./brand-mark.svg">
 
@@ -71,9 +71,7 @@
           </svg>
         </button>
 
-        <button type="button" class="btn btn-primary btn-compact" id="header-join-btn">
-          Join waitlist
-        </button>
+        <a href="#hero-subscribe" class="btn btn-primary btn-compact" id="header-join-btn">Subscribe</a>
       </div>
     </nav>
   </header>
@@ -86,17 +84,10 @@
           <div class="editorial-eyebrow"><span class="editorial-dot"></span> NEWSLETTER <span class="editorial-divider"></span> ISSUE 00</div>
           <h1 id="hero-headline">Thoughts <em>Unfiltered.</em></h1>
           <p class="editorial-description" id="hero-copy">My random thoughts, written down and shared with you. A newsletter by Emmanuel Osu.</p>
-          <form class="hero-form editorial-form" id="hero-waitlist-form" data-waitlist-form data-source="hero" novalidate>
-            <label class="editorial-label" for="hero-email">Your email address</label>
-            <div class="editorial-input-row">
-              <input type="email" id="hero-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required aria-describedby="hero-privacy-note hero-form-status">
-              <div class="hp-field" aria-hidden="true"><label for="hero-website">Website</label><input type="text" id="hero-website" name="website" tabindex="-1" autocomplete="off"></div>
-              <button class="btn btn-primary editorial-submit" type="submit" data-submit-btn>Join waitlist <span aria-hidden="true">&rarr;</span></button>
-            </div>
-            <p class="editorial-privacy" id="hero-privacy-note">Free to join. Unsubscribe anytime.</p>
-            <p class="demo-notice" data-demo-notice hidden>Local preview storage is active.</p>
-            <div class="form-status" id="hero-form-status" data-form-status role="status" aria-live="polite" aria-atomic="true"></div>
-          </form>
+          <div class="substack-signup" id="hero-subscribe">
+            <iframe src="https://theosuemmanuel.substack.com/embed" title="Subscribe to Emmanuel Osu on Substack" width="480" height="320" loading="eager"></iframe>
+          </div>
+          <p class="substack-fallback">Form not loading? <a href="https://theosuemmanuel.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a></p>
         </div>
       </div>
       <div class="editorial-art" aria-label="Illustration of newsletter messages">
@@ -276,45 +267,10 @@
         </h2>
         <p class="finale-copy" id="closing-copy" hidden></p>
 
-        <form class="finale-form" id="closing-waitlist-form" data-waitlist-form data-source="closing" novalidate>
-          <label class="sr-only" for="closing-email">Email address</label>
-          <div class="pill-form-shell pill-form-shell--dark">
-            <input
-              type="email"
-              id="closing-email"
-              name="email"
-              class="pill-email-input pill-email-input--dark"
-              placeholder="you@example.com"
-              autocomplete="email"
-              inputmode="email"
-              required
-              aria-describedby="closing-privacy-note closing-form-status"
-            >
-            <!-- Honeypot spam trap -->
-            <div class="hp-field" aria-hidden="true">
-              <label for="closing-website">Website</label>
-              <input type="text" id="closing-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-finale pill-submit-btn" data-submit-btn>
-              Join waitlist
-            </button>
-          </div>
-          <p class="finale-privacy" id="closing-privacy-note">
-            Your email is kept private and only used to send this newsletter.
-          </p>
-          <p class="demo-notice demo-notice--dark" data-demo-notice hidden>
-            <span class="demo-dot" aria-hidden="true"></span>
-            <span>Local demo storage active — not yet connected to a live email provider.</span>
-          </p>
-          <div
-            class="form-status form-status--dark"
-            id="closing-form-status"
-            data-form-status
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          ></div>
-        </form>
+        <div class="substack-signup substack-signup--closing">
+          <iframe src="https://theosuemmanuel.substack.com/embed" title="Subscribe to Emmanuel Osu on Substack" width="480" height="320" loading="lazy"></iframe>
+        </div>
+        <p class="substack-fallback">Form not loading? <a href="https://theosuemmanuel.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a></p>
       </div>
 
       <div class="finale-watermark" aria-hidden="true" data-author-name>Emmanuel.O</div>
@@ -342,7 +298,7 @@
     </div>
   </footer>
 
-  <script src="./config.js?v=topics7"></script>
+  <script src="./config.js?v=substack1"></script>
   <script src="./app.js?v=headline6"></script>
   <script src="./motion.js?v=2"></script>
   <script>
@@ -357,6 +313,8 @@
   </script>
 </body>
 </html>
+
+
 
 
 
