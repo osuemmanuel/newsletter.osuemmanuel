@@ -148,7 +148,7 @@ window.NEWSLETTER_CONFIG = {
 
   closing: {
     heading: 'Join the waitlist, so you’ll be the first to receive my letter.',
-    copy: "Money, people, faith, work, academics, art, design, technology, and everything in between. Newsletter by Emmanuel Osu.",
+    copy: "",
     buttonLabel: 'Join waitlist',
     privacyNote: "Free to join. Unsubscribe anytime.",
   },
@@ -158,5 +158,6 @@ window.NEWSLETTER_CONFIG = {
     respectDoNotTrack: true
   }
 };
+
 
 
