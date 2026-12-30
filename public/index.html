@@ -345,8 +345,19 @@
   <script src="./config.js?v=topics7"></script>
   <script src="./app.js?v=headline6"></script>
   <script src="./motion.js?v=2"></script>
+  <script>
+    // Keep the FAQ accordion to one open answer at a time.
+    document.addEventListener('toggle', function (event) {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.matches('#faq-list .faq-item') || !opened.open) return;
+      document.querySelectorAll('#faq-list .faq-item[open]').forEach(function (item) {
+        if (item !== opened) item.open = false;
+      });
+    }, true);
+  </script>
 </body>
 </html>
+
 
 
 
