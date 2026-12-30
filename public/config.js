@@ -147,7 +147,7 @@ window.NEWSLETTER_CONFIG = {
   },
 
   closing: {
-    heading: 'Subscribe to receive my letter.',
+    heading: 'Subscribe to join the waitlist.',
     copy: "",
     buttonLabel: 'Subscribe',
     privacyNote: "Free to join. Unsubscribe anytime."
@@ -158,6 +158,7 @@ window.NEWSLETTER_CONFIG = {
     respectDoNotTrack: true
   }
 };
+
 
 
 

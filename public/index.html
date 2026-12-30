@@ -36,12 +36,24 @@
   <link rel="stylesheet" href="./hero-refresh.css?v=7">
   <link rel="stylesheet" href="./motion.css?v=2">
   <style>
-    .substack-signup { width:min(100%, 480px); margin:22px auto 0; overflow:hidden; border-radius:14px; background:#fafafa; border:1px solid var(--color-border); }
-    .substack-signup iframe { display:block; width:100%; height:320px; border:0; }
-    .substack-fallback { margin:9px auto 0; font-size:12px; color:var(--color-text-secondary); text-align:center; }
-    .substack-fallback a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
-    .substack-signup--closing { margin-top:18px; }
+    .signup-card { width:min(100%, 440px); margin:20px auto 0; padding:18px 20px; border:1px solid var(--color-border-strong); border-radius:16px; background:var(--color-surface-soft); text-align:center; }
+    .signup-card h3 { margin:0; font-size:19px; line-height:1.25; letter-spacing:-.025em; color:var(--color-text); }
+    .signup-card p { margin:5px 0 13px; font-size:13px; line-height:1.45; color:var(--color-text-secondary); }
+    .signup-card-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0; border-radius:999px; padding:10px 21px; background:#394ddb; color:#fff; font:inherit; font-size:13px; font-weight:650; cursor:pointer; }
+    .signup-card-button:hover { background:#3042c3; }
+    .signup-card-button:focus-visible, .signup-close:focus-visible { outline:2px solid #7888ff; outline-offset:3px; }
+    .signup-card--closing { margin-top:14px; }
     #hero-subscribe { scroll-margin-top:90px; }
+    .signup-dialog { width:min(480px, calc(100% - 28px)); max-height:calc(100% - 28px); padding:12px; border:1px solid var(--color-border-strong); border-radius:18px; background:var(--color-surface); color:var(--color-text); }
+    .signup-dialog::backdrop { background:rgba(12,15,28,.65); }
+    .signup-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 4px 10px; }
+    .signup-dialog-head h2 { margin:0; font-size:17px; }
+    .signup-close { border:0; background:transparent; color:var(--color-text); font-size:24px; line-height:1; cursor:pointer; padding:4px 8px; }
+    .signup-dialog iframe { display:block; width:100%; height:320px; border:0; border-radius:10px; background:#fafafa; }
+    .signup-dialog p { margin:9px 0 2px; text-align:center; font-size:12px; color:var(--color-text-secondary); }
+    .signup-dialog a { color:inherit; text-decoration:underline; }
+    [data-theme="dark"] .signup-card { background:linear-gradient(135deg,#252733,#202127); }
+    @media(max-width:420px) { .signup-card { padding:15px 12px; } }
   </style>
 </head>
 <body id="top">
@@ -92,10 +104,11 @@
           <div class="editorial-eyebrow"><span class="editorial-dot"></span> NEWSLETTER <span class="editorial-divider"></span> ISSUE 00</div>
           <h1 id="hero-headline">Thoughts <em>Unfiltered.</em></h1>
           <p class="editorial-description" id="hero-copy">My random thoughts, written down and shared with you. A newsletter by Emmanuel Osu.</p>
-          <div class="substack-signup" id="hero-subscribe">
-            <iframe src="https://theosuemmanuel.substack.com/embed" title="Subscribe to Emmanuel Osu on Substack" width="480" height="320" loading="eager"></iframe>
+          <div class="signup-card" id="hero-subscribe">
+            <h3>Join the waitlist for free</h3>
+            <p>Get my next letter in your inbox.</p>
+            <button type="button" class="signup-card-button" data-open-signup>Subscribe <span aria-hidden="true">&rarr;</span></button>
           </div>
-          <p class="substack-fallback">Form not loading? <a href="https://theosuemmanuel.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a></p>
         </div>
       </div>
       <div class="editorial-art" aria-label="Illustration of newsletter messages">
@@ -275,10 +288,10 @@
         </h2>
         <p class="finale-copy" id="closing-copy" hidden></p>
 
-        <div class="substack-signup substack-signup--closing">
-          <iframe src="https://theosuemmanuel.substack.com/embed" title="Subscribe to Emmanuel Osu on Substack" width="480" height="320" loading="lazy"></iframe>
+        <div class="signup-card signup-card--closing">
+          <p>Free to join. Unsubscribe anytime.</p>
+          <button type="button" class="signup-card-button" data-open-signup>Subscribe <span aria-hidden="true">&rarr;</span></button>
         </div>
-        <p class="substack-fallback">Form not loading? <a href="https://theosuemmanuel.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a></p>
       </div>
 
       <div class="finale-watermark" aria-hidden="true" data-author-name>Emmanuel.O</div>
@@ -306,7 +319,7 @@
     </div>
   </footer>
 
-  <script src="./config.js?v=substack1"></script>
+  <script src="./config.js?v=substack2"></script>
   <script src="./app.js?v=headline6"></script>
   <script src="./motion.js?v=2"></script>
   <script>
@@ -319,8 +332,31 @@
       });
     }, true);
   </script>
+  <dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-dialog-title">
+    <div class="signup-dialog-head">
+      <h2 id="signup-dialog-title">Subscribe to the letter</h2>
+      <button type="button" class="signup-close" aria-label="Close signup">&times;</button>
+    </div>
+    <iframe title="Substack subscription form" data-src="https://theosuemmanuel.substack.com/embed" width="480" height="320"></iframe>
+    <p>Having trouble? <a href="https://theosuemmanuel.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Open Substack signup</a></p>
+  </dialog>
+  <script>
+    (function () {
+      const dialog = document.getElementById('signup-dialog');
+      document.querySelectorAll('[data-open-signup]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const frame = dialog.querySelector('iframe');
+          if (!frame.src) frame.src = frame.dataset.src;
+          dialog.showModal();
+        });
+      });
+      dialog.querySelector('.signup-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+    })();
+  </script>
 </body>
 </html>
+
 
 
 
